@@ -5,9 +5,9 @@ import re
 _WORD = re.compile(r"[a-z0-9']+")
 
 
-def tokens(text: str) -> list[str]:
-    """The words of `text`, lower-cased, in order."""
-    return _WORD.findall(text.lower())
+def tokens(text: str) -> list[tuple[str, int]]:
+    """The words of `text`, lower-cased, in order, each with its offset."""
+    return [(m.group(), m.start()) for m in _WORD.finditer(text.lower())]
 
 
 def word_count(text: str) -> int:
