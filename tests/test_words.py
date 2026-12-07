@@ -16,6 +16,7 @@ def test_top_words_most_common_first():
 
 def test_top_words_ties_keep_first_appearance_order():
     assert top_words("c b a b c a d", 3) == [("c", 2), ("b", 2), ("a", 2)]
+    assert top_words("c b a b c a d", 2) == [("c", 2), ("b", 2)]
 
 
 def test_top_words_uses_tokens():
