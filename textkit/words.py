@@ -21,7 +21,7 @@ def top_words(text: str, n: int) -> list[tuple[str, int]]:
     if n <= 0:
         return []
     counts: dict[str, int] = {}
-    for word in tokens(text):
+    for word, _ in tokens(text):
         counts[word] = counts.get(word, 0) + 1
     # dict keeps first-appearance order and sorted() is stable, so ties keep it.
     return sorted(counts.items(), key=lambda item: -item[1])[:n]
