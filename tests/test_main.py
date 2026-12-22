@@ -34,3 +34,10 @@ def test_top_zero_prints_only_the_count(tmp_path, capsys):
     path.write_text("x y x", encoding="utf-8")
     assert main([str(path), "--top", "0"]) == 0
     assert capsys.readouterr().out == "3\n"
+
+
+def test_negative_top_prints_only_the_count(tmp_path, capsys):
+    path = tmp_path / "text.txt"
+    path.write_text("x y x", encoding="utf-8")
+    assert main([str(path), "--top", "-1"]) == 0
+    assert capsys.readouterr().out == "3\n"
