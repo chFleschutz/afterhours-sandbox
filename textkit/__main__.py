@@ -20,6 +20,8 @@ def main(argv: list[str] | None = None) -> int:
         help="also print the N most common words with their counts",
     )
     args = parser.parse_args(argv)
+    if args.top is not None and args.top < 0:
+        parser.error("--top: N must not be negative")
     with open(args.file, encoding="utf-8") as handle:
         text = handle.read()
     print(word_count(text))
