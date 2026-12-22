@@ -1,4 +1,4 @@
-from textkit.words import tokens, top_words, word_count
+from textkit.words import longest_word, tokens, top_words, word_count
 
 
 def test_tokens_are_lower_case_words_in_order():
@@ -33,3 +33,16 @@ def test_top_words_n_zero_or_negative_returns_empty():
 
 def test_top_words_empty_text():
     assert top_words("", 3) == []
+
+
+def test_longest_word_first_among_equals():
+    assert longest_word("a bcd efg") == "bcd"
+
+
+def test_longest_word_uses_tokens():
+    assert longest_word("Hi, WORLD!") == "world"
+
+
+def test_longest_word_without_words_is_empty():
+    assert longest_word("") == ""
+    assert longest_word(" ... ") == ""

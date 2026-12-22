@@ -29,3 +29,12 @@ def top_words(text: str, n: int) -> list[tuple[str, int]]:
         counts[word] = counts.get(word, 0) + 1
     # sorted() is stable and dicts keep insertion (first-appearance) order.
     return sorted(counts.items(), key=lambda item: -item[1])[:n]
+
+
+def longest_word(text: str) -> str:
+    """The longest word of `text`; the first one among equals.
+
+    A text without words returns an empty string.
+    """
+    # max() returns the first maximal item.
+    return max(tokens(text), key=len, default="")
