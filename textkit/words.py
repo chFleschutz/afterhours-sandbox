@@ -29,3 +29,8 @@ def top_words(text: str, n: int) -> list[tuple[str, int]]:
         counts[word] = counts.get(word, 0) + 1
     # sorted() is stable and dicts keep insertion (first-appearance) order.
     return sorted(counts.items(), key=lambda item: -item[1])[:n]
+
+
+def unique_words(text: str) -> int:
+    """How many different words `text` has, ignoring case."""
+    return len(set(tokens(text)))
