@@ -25,3 +25,7 @@ def test_line_count_empty_lines_count():
 
 def test_line_count_crlf_counts_once():
     assert line_count("a\r\nb\r\n") == 2
+
+
+def test_line_count_lone_carriage_return_is_not_a_line_break():
+    assert line_count("a\rb") == 1
