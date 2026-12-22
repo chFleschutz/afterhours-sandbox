@@ -31,6 +31,11 @@ def top_words(text: str, n: int) -> list[tuple[str, int]]:
     return sorted(counts.items(), key=lambda item: -item[1])[:n]
 
 
+def unique_words(text: str) -> int:
+    """How many different words `text` has, ignoring case."""
+    return len(set(tokens(text)))
+
+
 def longest_word(text: str) -> str:
     """The longest word of `text`; the first one among equals.
 
