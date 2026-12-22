@@ -13,3 +13,19 @@ def tokens(text: str) -> list[str]:
 def word_count(text: str) -> int:
     """How many words `text` has."""
     return len(tokens(text))
+
+
+def top_words(text: str, n: int) -> list[tuple[str, int]]:
+    """The `n` most common words of `text` with their counts.
+
+    Most common first; ties keep the order in which the words first appear.
+    `n` larger than the number of distinct words returns them all; `n <= 0`
+    returns an empty list.
+    """
+    if n <= 0:
+        return []
+    counts: dict[str, int] = {}
+    for word in tokens(text):
+        counts[word] = counts.get(word, 0) + 1
+    # sorted() is stable and dicts keep insertion (first-appearance) order.
+    return sorted(counts.items(), key=lambda item: -item[1])[:n]
