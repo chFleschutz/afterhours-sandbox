@@ -1,4 +1,4 @@
-from textkit.words import tokens, top_words, word_count
+from textkit.words import tokens, top_words, unique_words, word_count
 
 
 def test_tokens_are_lower_case_words_in_order():
@@ -33,3 +33,9 @@ def test_top_words_n_zero_or_negative_returns_empty():
 
 def test_top_words_empty_text():
     assert top_words("", 3) == []
+
+
+def test_unique_words_counts_different_words_ignoring_case():
+    assert unique_words("a b A") == 2
+    assert unique_words("The cat, the HAT.") == 3
+    assert unique_words("") == 0
