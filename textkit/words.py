@@ -34,3 +34,12 @@ def top_words(text: str, n: int) -> list[tuple[str, int]]:
 def unique_words(text: str) -> int:
     """How many different words `text` has, ignoring case."""
     return len(set(tokens(text)))
+
+
+def longest_word(text: str) -> str:
+    """The longest word of `text`; the first one among equals.
+
+    A text without words returns an empty string.
+    """
+    # max() returns the first maximal item.
+    return max(tokens(text), key=len, default="")
