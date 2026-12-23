@@ -25,4 +25,4 @@ def top_words(text: str, n: int) -> list[tuple[str, int]]:
     """
     if n <= 0:
         return []
-    return Counter(tokens(text)).most_common(n)
+    return Counter(word for word, _ in tokens(text)).most_common(n)

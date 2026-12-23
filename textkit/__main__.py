@@ -1,17 +1,26 @@
-"""`python -m textkit FILE`: prints the file's word count."""
+"""`python -m textkit FILE [--top N]`: prints the file's word count.
+
+With `--top N`, the `N` most common words follow, one per line as `<word> <count>`.
+"""
 
 import argparse
 import sys
 
-from textkit.words import word_count
+from textkit.words import top_words, word_count
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="textkit")
     parser.add_argument("file")
+    parser.add_argument(
+        "--top", type=int, default=0, metavar="N", help="prints the N most common words"
+    )
     args = parser.parse_args(argv)
     with open(args.file, encoding="utf-8") as handle:
-        print(word_count(handle.read()))
+        text = handle.read()
+    print(word_count(text))
+    for word, count in top_words(text, args.top):
+        print(word, count)
     return 0
 
 
