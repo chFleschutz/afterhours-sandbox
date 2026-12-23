@@ -18,3 +18,8 @@ def word_count(text: str) -> int:
 def longest_word(text: str) -> str:
     """The longest word of `text`, the first one among equals; empty if it has none."""
     return max((word for word, _ in tokens(text)), key=len, default="")
+
+
+def unique_words(text: str) -> int:
+    """How many different words `text` has."""
+    return len({word for word, _ in tokens(text)})

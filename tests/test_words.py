@@ -1,4 +1,4 @@
-from textkit.words import longest_word, tokens, word_count
+from textkit.words import longest_word, tokens, unique_words, word_count
 
 
 def test_tokens_are_lower_case_words_in_order():
@@ -18,3 +18,8 @@ def test_longest_word_is_the_first_among_equals():
 def test_longest_word_of_a_text_without_words_is_empty():
     assert longest_word("") == ""
     assert longest_word(" ... ") == ""
+
+
+def test_unique_words_counts_each_word_once():
+    assert unique_words("a b A") == 2
+    assert unique_words("") == 0
