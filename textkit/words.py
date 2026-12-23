@@ -13,3 +13,8 @@ def tokens(text: str) -> list[tuple[str, int]]:
 def word_count(text: str) -> int:
     """How many words `text` has."""
     return len(tokens(text))
+
+
+def unique_words(text: str) -> int:
+    """How many different words `text` has."""
+    return len({word for word, _ in tokens(text)})
