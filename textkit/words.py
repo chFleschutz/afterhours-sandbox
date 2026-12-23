@@ -13,3 +13,8 @@ def tokens(text: str) -> list[tuple[str, int]]:
 def word_count(text: str) -> int:
     """How many words `text` has."""
     return len(tokens(text))
+
+
+def longest_word(text: str) -> str:
+    """The longest word of `text`, the first one among equals; empty if it has none."""
+    return max((word for word, _ in tokens(text)), key=len, default="")
