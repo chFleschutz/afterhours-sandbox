@@ -13,7 +13,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="textkit")
     parser.add_argument("file")
     parser.add_argument(
-        "--top", type=int, default=0, metavar="N", help="also print the N most common words"
+        "--top", type=int, default=0, metavar="N", help="prints the N most common words"
     )
     args = parser.parse_args(argv)
     with open(args.file, encoding="utf-8") as handle:
