@@ -8,7 +8,7 @@ Version 0.2.0 (adds `top_words`, the n most common words of a text).
 
 From Python, `line_count` in `textkit.lines` counts the lines of a text.
 
-`python scripts/soak.py SECONDS [SEED]` checks `word_count` on random texts for that many seconds.
+`python scripts/soak.py SECONDS [SEED]` checks `word_count` on random texts for that many seconds; a wrong count ends it with exit code 1.
 
 Trial runs: see afterhours scripts/sandbox.sh.
 
