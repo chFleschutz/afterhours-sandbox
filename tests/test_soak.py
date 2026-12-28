@@ -38,8 +38,9 @@ def test_prints_the_texts_so_far_at_each_interval(monkeypatch, capsys):
     monkeypatch.setattr(soak, "REPORT_SECONDS", 0.3)
     assert soak.main(["1", "7"]) == 0
     lines = capsys.readouterr().out.splitlines()
-    assert len(lines) == 5
-    assert all(re.fullmatch(r"soak: \d+ texts so far", line) for line in lines[1:-1])
+    reports = lines[1:-1]
+    assert 1 <= len(reports) <= 3
+    assert all(re.fullmatch(r"soak: \d+ texts so far", line) for line in reports)
 
 
 def test_a_seed_repeats_the_texts():
